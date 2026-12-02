@@ -72,10 +72,9 @@ Módulo 1 · Fundamentos de Agentes Autónomos con n8n. Miércoles 2/12/2026.
 
 **El aviso de "Tarea completada" por Gmail** (12 minutos). Es lo que la rúbrica llama observabilidad: alguien ve lo que hizo el agente sin entrar a n8n.
 
-1. Doble clic en `AI Agent` > **Options** > **Add Option** > **Return Intermediate Steps**: activado. Cerrá.
-2. A la derecha de `AI Agent`, **+** > `Gmail` > **Send a message**.
-3. **Credential to connect with** > **Create new credential** > **Sign in with Google**.
-4. Configurá:
+1. A la derecha de `AI Agent`, **+** > `Gmail` > **Send a message**.
+2. **Credential to connect with** > **Create new credential** > **Sign in with Google**.
+3. Configurá:
    - **To**: tu correo.
    - **Subject**:
 
@@ -90,22 +89,47 @@ Módulo 1 · Fundamentos de Agentes Autónomos con n8n. Miércoles 2/12/2026.
      Tarea completada por el agente de Muebles Roble.
 
      Consulta del cliente: {{ $('When chat message received').item.json.chatInput }}
-     Herramientas usadas: {{ $json.intermediateSteps.map(paso => paso.action.tool).join(', ') || 'ninguna' }}
      Respuesta enviada: {{ $json.output }}
      ```
 
    - **Options** > **Add option** > **Append n8n Attribution**: desactivado.
-5. Renombrá el nodo: `Avisar tarea completada`.
-6. A la derecha de `Avisar tarea completada`, **+** > **Edit Fields (Set)** > **Add Field**: en **name**, `output`; en **value**, pasalo a **Expression** y pegá:
+4. Renombrá el nodo: `Avisar tarea completada`.
+
+<details>
+<summary>Cómo se arma el mensaje y qué hace</summary>
+
+El mensaje es texto fijo con dos huecos. Lo que va entre `{{` y `}}` es una **expresión**: en cada ejecución, n8n la reemplaza por un dato antes de enviar el correo.
+
+**Armarlo arrastrando, sin copiar** (hace falta que el agente se haya ejecutado al menos una vez desde **Open chat**: sin una ejecución, el panel INPUT no tiene datos para arrastrar):
+
+1. En el nodo de Gmail, el panel de la izquierda (**INPUT**, vista **Schema**) muestra arriba `AI Agent` con el campo `output` y, más abajo, `When chat message received` (2 nodes back).
+2. En **Message**, pasá el campo a **Expression** y escribí el texto fijo: `Tarea completada por el agente de Muebles Roble.`, una línea vacía y `Consulta del cliente: `.
+3. Desplegá `When chat message received` en el panel INPUT y arrastrá el campo `chatInput` hasta el final de esa línea. n8n escribe solo `{{ $('When chat message received').item.json.chatInput }}`.
+4. Enter, escribí `Respuesta enviada: ` y arrastrá `output` desde `AI Agent`. n8n escribe `{{ $json.output }}`.
+5. Debajo del campo, **Result** muestra el correo armado con los datos de la última ejecución.
+
+**Qué significa cada parte:**
+
+| Parte | Qué es |
+|---|---|
+| `$json.output` | `$json` son los datos que llegan del nodo pegado a la izquierda (`AI Agent`); `output` es su respuesta |
+| `$('When chat message received').item.json.chatInput` | Datos de un nodo anterior que no está pegado: `$('...')` lo busca por su nombre; `chatInput` es lo que escribió el cliente. Si se renombra el disparador, esta parte deja de funcionar |
+| `$('AI Agent').item.json.output` (nodo `Respuesta al cliente`) | Lo mismo: la respuesta del agente, tomada dos nodos atrás, porque el nodo de la izquierda (Gmail) devuelve los datos técnicos del correo enviado |
+
+</details>
+
+5. A la derecha de `Avisar tarea completada`, **+** > **Edit Fields (Set)** > **Add Field**: en **name**, `output`; en **value**, pasalo a **Expression** y pegá:
 
    ```text
    {{ $('AI Agent').item.json.output }}
    ```
 
-7. Renombrá el nodo: `Respuesta al cliente`. **Ctrl + S**.
-8. **Open chat** > **Reset** > `¿Dónde está mi pedido 4519?`
+   Cómo se arma arrastrando y qué significa: en el desplegable de arriba.
 
-**Tenés que ver:** en el chat, el estado del pedido 4519; en tu correo, "Tarea completada · Agente de Muebles Roble" con la consulta, `Herramientas usadas: consultar_pedido` y la respuesta.
+6. Renombrá el nodo: `Respuesta al cliente`. **Ctrl + S**.
+7. **Open chat** > **Reset** > `¿Dónde está mi pedido 4519?`
+
+**Tenés que ver:** en el chat, el estado del pedido 4519; en tu correo, "Tarea completada · Agente de Muebles Roble" con la consulta y la respuesta. Qué herramienta usó el agente lo ves en el panel **Logs**.
 
 ¿Por qué el último nodo? El chat muestra lo que sale del último nodo. Sin `Respuesta al cliente`, verías los datos técnicos del correo enviado.
 
