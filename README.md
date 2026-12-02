@@ -1,0 +1,33 @@
+# AI Automation Avanzado · Comisión 97505
+
+Material de las clases en vivo. Cada clase se publica acá el mismo día, con su punto de partida, los archivos que se copian, la resolución y una guía paso a paso.
+
+Todo el curso gira alrededor de un mismo negocio: **Muebles Roble**, una mueblería familiar de Córdoba con taller, showroom y tienda online. Marta es la dueña, Julián atiende a los clientes (60 consultas por día, siete de cada diez repetidas) y Ezequiel hace las entregas. Si tenés tu propio negocio, podés hacer cada pre-entrega con el tuyo.
+
+## Clases
+
+| Clase | Fecha | Tema | Carpeta |
+|---|---|---|---|
+| 1 | Mié 2/12 | El primer agente: System Message, una herramienta, Max Iterations y el aviso de "Tarea completada" | [`clase-01/`](clase-01/) |
+
+## Lo que necesitás
+
+| Qué | Dónde | Para qué |
+|---|---|---|
+| n8n | [n8n.io](https://n8n.io) (prueba gratuita de Cloud, 14 días) | Construir los agentes. Al final de cada clase, **Export JSON**: la prueba borra todo cuando vence |
+| Clave de Groq | [console.groq.com/keys](https://console.groq.com/keys) | El modelo de lenguaje (plan gratuito) |
+| Cuenta de Google | | Planillas y Gmail |
+| Cuenta de GitHub | [github.com](https://github.com) | Las pre-entregas en JSON |
+
+## Cómo importar un workflow
+
+En n8n: **Overview** > **Create workflow** > menú de tres puntos (arriba a la derecha) > **Import** > **From URL**, y pegá el enlace que figura en la guía de la clase. Los JSON no traen credenciales: después de importar, abrí cada nodo con un triángulo rojo y elegí la tuya en **Credential to connect with**.
+
+## Problemas frecuentes
+
+| Síntoma | Qué hacer |
+|---|---|
+| Triángulo rojo en un nodo después de importar | Elegí tu credencial en **Credential to connect with** |
+| **The service is receiving too many requests from you** | Límite del plan gratuito de Groq: esperá un minuto |
+| No aparece **Sign in with Google** | Estás en n8n local: la conexión con un clic es solo de n8n Cloud |
+| Venció la prueba de n8n Cloud | Abrí otra cuenta e importá tu último JSON exportado |
