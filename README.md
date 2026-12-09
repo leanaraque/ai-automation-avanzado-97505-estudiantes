@@ -22,7 +22,7 @@ Todo el curso gira alrededor de un mismo negocio: **Muebles Roble**, una muebler
 
 ## Cómo importar un workflow
 
-En n8n: **Overview** > **Create workflow** > menú de tres puntos (arriba a la derecha) > **Import** > **From URL**, y pegá el enlace que figura en la guía de la clase. Los JSON no traen credenciales: después de importar, abrí cada nodo con un triángulo rojo y elegí la tuya en **Credential to connect with**.
+Abrí el enlace del JSON que figura en la guía de la clase (se ve el workflow como texto) y copialo entero: **Ctrl + A** y **Ctrl + C** (**Cmd** en Mac). En n8n: **Overview** > **Create workflow** > clic en el lienzo vacío > **Ctrl + V**, y ponele al workflow el nombre que indica la guía. Las cuentas nuevas de n8n ya no tienen **Import** > **From URL**. Los JSON no traen credenciales: después de importar, abrí cada nodo con un triángulo rojo y elegí la tuya en **Credential to connect with**.
 
 ## Problemas frecuentes
 

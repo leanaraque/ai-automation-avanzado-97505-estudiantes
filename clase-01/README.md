@@ -28,13 +28,13 @@ Módulo 1 · Fundamentos de Agentes Autónomos con n8n. Miércoles 2/12/2026.
 
 ## PASO A · Importar el agente y conectar Groq
 
-1. **Overview** > **Create workflow** > menú de tres puntos (arriba a la derecha) > **Import** > **From URL**. Pegá:
+1. Abrí este enlace en otra pestaña (se ve el workflow como texto) y copialo entero: **Ctrl + A** y **Ctrl + C** (**Cmd** en Mac):
 
    ```text
    https://raw.githubusercontent.com/leanaraque/ai-automation-avanzado-97505-estudiantes/main/clase-01/roble-agente-inicio.json
    ```
 
-2. **Ctrl + S**.
+2. En n8n: **Overview** > **Create workflow** > clic en el lienzo vacío > **Ctrl + V**. Arriba a la izquierda, ponele de nombre `Roble - Agente de atención (inicio)`. **Ctrl + S**.
 3. Doble clic en `Groq Chat Model` > **Credential to connect with** > **Create new credential** > en **API Key**, tu clave de Groq > **Save**.
 4. Doble clic en `AI Agent` > **Options** > **Add Option** > **Max Iterations**: `5`. **Ctrl + S**.
 5. **Open chat** y probá: `Hola, ¿cuánto sale la silla Nórdica y hacen envíos a Villa Carlos Paz?`

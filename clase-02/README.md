@@ -47,11 +47,13 @@ Después de importar un Manager, abrí cada **Llamar a ...** y elegí tu Worker 
 <details>
 <summary>¿No tenés el agente de la Clase 1? Importá el Worker ya convertido</summary>
 
-1. **Overview** > **Create workflow** > menú de tres puntos > **Import** > **From URL**:
+1. Abrí este enlace en otra pestaña (se ve el workflow como texto) y copialo entero: **Ctrl + A** y **Ctrl + C** (**Cmd** en Mac):
 
    ```text
    https://raw.githubusercontent.com/leanaraque/ai-automation-avanzado-97505-estudiantes/main/clase-02/roble-worker-postventa.json
    ```
+
+   En n8n: **Overview** > **Create workflow** > clic en el lienzo vacío > **Ctrl + V**. Arriba a la izquierda, ponele de nombre `Roble - Worker Postventa` (con ese nombre lo busca el Manager).
 
 2. `Groq Chat Model`: elegí tu credencial de Groq (o creala con tu clave de [console.groq.com/keys](https://console.groq.com/keys)).
 3. `consultar_pedido`: tu credencial de Google Sheets, **Document** `Pedidos Roble` y la única **Sheet** (la planilla se arma con [`pedidos-roble.csv`](../clase-01/pedidos-roble.csv), como en el [PASO B de la Clase 1](../clase-01#paso-b--la-planilla-de-pedidos-como-herramienta)).
