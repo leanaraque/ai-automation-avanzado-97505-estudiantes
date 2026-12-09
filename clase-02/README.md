@@ -5,8 +5,8 @@ Módulo 2 · Arquitectura Multi-Agente. Miércoles 9/12/2026.
 ## Qué vimos
 
 - **Manager y Workers.** El Manager no responde: clasifica la consulta y se la pasa a un especialista. Cada Worker es un workflow aparte (un sub-workflow) que hace una sola cosa, con sus propias reglas y herramientas.
-- **El contrato de datos.** Entre el Manager y un Worker se acuerda qué entra y qué sale. El nuestro: entra `chatInput` (lo que escribió el cliente) y sale `output` (la respuesta). Si el contrato no cambia, un Worker se puede cambiar por dentro sin tocar el Manager.
-- **El clasificador.** Decide la categoría leyendo las descripciones, como el agente leía la descripción de la herramienta en la Clase 1.
+- **El contrato de datos** (en la pre-entrega se llama **esquema de datos**). Entre el Manager y un Worker se acuerda qué entra y qué sale. El nuestro: entra `chatInput` (lo que escribió el cliente) y sale `output` (la respuesta). Si el contrato no cambia, un Worker se puede cambiar por dentro sin tocar el Manager.
+- **El clasificador.** Decide la categoría leyendo las descripciones, como el agente leía la descripción de la herramienta en la Clase 1. Las categorías, sus descripciones y la salida **Other** forman el **criterio de enrutamiento**: la regla con la que el Manager decide a qué Worker va cada consulta.
 - **Mínimo privilegio.** El Worker de Ventas no tiene la herramienta de pedidos: no la necesita.
 - **Lo que no es de nadie.** La salida **Other** manda a una persona lo que no es ni ventas ni postventa, incluidos los intentos de manipulación.
 
@@ -402,20 +402,45 @@ Un hueco que n8n completa en cada ejecución: `$json` son los datos que llegan d
 
 Un PDF: `preentrega_modulo2_apellido_nombre.pdf`. Podés hacerla con Muebles Roble o con tu negocio.
 
-| Qué pide | De dónde sale |
-|---|---|
-| Captura del Manager completo, con los Execute Sub-workflow a la vista | Lienzo de `Roble - Manager` |
-| Capturas de los Workers, cada uno con su disparador y su salida | `Roble - Worker Postventa` y `Roble - Worker Ventas` |
-| Captura del paso de datos, con **Wait For Sub-Workflow Completion** activado | Doble clic en `Llamar a Postventa` |
-| Captura de una ejecución exitosa de punta a punta | **Executions** del Manager |
-| Explicación del esquema de datos y del criterio de enrutamiento | El texto de ejemplo, adaptado a tu caso |
+| Qué pide | Qué es, con lo que vimos en clase | De dónde sale |
+|---|---|---|
+| Captura del Manager completo, con los Execute Sub-workflow a la vista | El Manager del PASO B, con las tres salidas | Lienzo de `Roble - Manager` |
+| Capturas de los Workers, cada uno con su disparador y su salida | Los dos especialistas | `Roble - Worker Postventa` y `Roble - Worker Ventas` |
+| Captura del paso de datos, con **Wait For Sub-Workflow Completion** activado | La llamada al Worker | Doble clic en `Llamar a Postventa` |
+| Captura de una ejecución exitosa de punta a punta | Una consulta que pasó por el Manager y un Worker | **Executions** del Manager |
+| Explicación del **esquema de datos** | El contrato de datos: qué entra y qué sale de cada Worker | [Esquema de datos](#esquema-de-datos), más abajo |
+| Explicación del **criterio de enrutamiento** | Cómo decide el Manager a qué Worker va cada consulta | [Criterio de enrutamiento](#criterio-de-enrutamiento), más abajo |
 
-Texto de ejemplo (Muebles Roble):
+### Esquema de datos
+
+**Qué es.** En clase lo llamamos **contrato de datos** (la Escena 2): lo que el Manager le pasa a cada Worker y lo que el Worker le devuelve. Se arma en el disparador del Worker (PASO A, paso 5) y en la llamada del Manager (PASO B, paso 10).
+
+**Qué tenés que escribir**, en un párrafo:
+1. Qué campo entra en cada Worker y qué contiene.
+2. Qué campo sale de cada Worker y qué contiene.
+3. Por qué conviene que sea el mismo para todos los Workers.
+
+Ejemplo con Muebles Roble:
 
 ```text
 Esquema de datos. El Manager le pasa a cada Worker un solo campo, chatInput: el mensaje del cliente, tal como lo escribió. Cada Worker devuelve siempre un campo, output: la respuesta para el cliente. Como el contrato es el mismo para todos, se puede cambiar un Worker por dentro (sus reglas, sus herramientas) sin tocar el Manager.
+```
 
+### Criterio de enrutamiento
+
+**Qué es.** La regla con la que el Manager decide a qué Worker va cada consulta. Lo armaste en dos partes: las categorías con sus descripciones (PASO B, pasos 5 y 6) y la salida **Other** para lo que no encaja (Tu turno 2).
+
+**Qué tenés que escribir**, en un párrafo:
+1. Quién decide (el clasificador) y con qué (las descripciones de las categorías).
+2. Cada categoría: qué consultas entran y a qué Worker van.
+3. Qué pasa con lo que no encaja en ninguna.
+
+Ejemplo con Muebles Roble:
+
+```text
 Criterio de enrutamiento. Un clasificador con categorías cerradas decide la ruta leyendo sus descripciones: VENTAS (todavía no compró: precios, cuotas, presupuestos) va al Worker de Ventas, que no tiene herramientas; POSTVENTA (ya compró: pedidos, devoluciones, garantía) va al Worker de Postventa, que consulta la planilla de pedidos. Lo que no encaja en ninguna categoría, incluidos los intentos de manipulación, sale por Other y recibe una respuesta fija que lo deriva a una persona, sin pasar por ningún agente. Cada Worker avisa por Gmail cuando termina.
 ```
 
-Guardá los tres workflows con **Export JSON**: la prueba de n8n Cloud borra todo cuando vence.
+### Antes de entregar
+
+Guardá los tres workflows con **Export JSON** (menú de tres puntos, arriba a la derecha): la prueba de n8n Cloud borra todo cuando vence.
