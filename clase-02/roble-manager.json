@@ -1,0 +1,233 @@
+{
+  "name": "Roble - Manager",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Manager de Muebles Roble\nNo responde: decide a quién le pasa la consulta.\n\n1. **Clasificar consulta**: VENTAS, POSTVENTA u Other.\n2. **Llamar a ...**: le pasa `chatInput` al Worker y espera su `output`.\n3. **Derivar a Julián**: lo que no es ni ventas ni postventa.\n\nDespués de importar: en cada **Llamar a ...**, elegí tu Worker en **Workflow** > **From list**.",
+        "height": 300,
+        "width": 480,
+        "color": 5
+      },
+      "id": "614df463-3d3d-5dcb-8f9c-cd45c865dcc5",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "20497a08-a0ec-566c-b85c-50bc3e078b60",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5d66d7f5-e8d0-5876-8f3a-812e10f16603"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.chatInput }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "VENTAS",
+              "description": "El cliente todavía no compró: pregunta precios, medios de pago, cuotas o costo de envío para una compra, o pide un presupuesto (incluidos pedidos grandes de empresas, hoteles u oficinas)."
+            },
+            {
+              "category": "POSTVENTA",
+              "description": "El cliente ya compró: pregunta dónde está su pedido, cuándo llega o si ya salió, o consulta por una devolución, un cambio, la garantía o un producto que llegó dañado."
+            }
+          ]
+        },
+        "options": {
+          "fallback": "other"
+        }
+      },
+      "id": "76b433bc-bbef-55e3-9ac6-96372ac7dcf4",
+      "name": "Clasificar consulta",
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "id": "29fbb25b-5c8d-5e37-9d7c-c4ee115a2273",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        240,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Roble - Worker Postventa"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chatInput": "={{ $json.chatInput }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "chatInput",
+              "displayName": "chatInput",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "c387cfd4-fd31-52bc-87a2-5556dc7ef7a6",
+      "name": "Llamar a Postventa",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Roble - Worker Ventas"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chatInput": "={{ $json.chatInput }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "chatInput",
+              "displayName": "chatInput",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "0a07e4ac-700a-59d5-a5ae-dbeff277d60b",
+      "name": "Llamar a Ventas",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1657583-75a6-57e7-b2a9-00d5faf8aac5",
+              "name": "output",
+              "value": "Gracias por escribirnos. Tu consulta no es sobre una compra ni sobre un pedido, así que se la paso a Julián, de atención al cliente: te va a responder hoy mismo.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "75bdf52d-af2a-5e48-b23b-c6e6c8a8b0d7",
+      "name": "Derivar a Julián",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Clasificar consulta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Clasificar consulta",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clasificar consulta": {
+      "main": [
+        [
+          {
+            "node": "Llamar a Ventas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Llamar a Postventa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Derivar a Julián",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

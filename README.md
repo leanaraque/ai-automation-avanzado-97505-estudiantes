@@ -9,6 +9,7 @@ Todo el curso gira alrededor de un mismo negocio: **Muebles Roble**, una muebler
 | Clase | Fecha | Tema | Carpeta |
 |---|---|---|---|
 | 1 | Mié 2/12 | El primer agente: System Message, una herramienta, Max Iterations y el aviso de "Tarea completada" | [`clase-01/`](clase-01/) |
+| 2 | Mié 9/12 | De un agente a un equipo: un Manager que clasifica y delega en especialistas (sub-workflows) | [`clase-02/`](clase-02/) |
 
 ## Lo que necesitás
 
