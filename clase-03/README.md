@@ -145,6 +145,10 @@ Para importar un workflow: abrí el enlace del archivo, botón **Raw**, **Ctrl +
 5. Conectalo a la misma memoria:
    - Arrastrá desde el círculo de arriba de `Simple Memory` hasta **Memory**, debajo de `Leer conversación`.
    - `Simple Memory` queda con dos líneas: al agente y a `Leer conversación`.
+
+   > [!IMPORTANT]
+   > Revisá la **Key** de `Simple Memory`: tiene que ser `{{ $('When Executed by Another Workflow').item.json.sessionId }}` (PASO A). Si quedó `{{ $json.sessionId }}`, el agente responde pero `Leer conversación` da "Key parameter is empty": para un nodo que va después del agente, `$json` es la respuesta del agente, que no trae `sessionId`.
+
 6. Agregá el nodo que resume:
    - Pasá el mouse por la flecha entre `Leer conversación` y `Respuesta al cliente` y clic en **+**.
    - Buscá y elegí **Information Extractor**.
