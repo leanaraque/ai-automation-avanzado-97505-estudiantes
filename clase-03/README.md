@@ -1,6 +1,6 @@
 # Clase 3 · Que el equipo recuerde
 
-Módulo 3 · Memoria, Contexto y Persistencia.
+Módulo 3 · Memoria, Contexto y Persistencia. Lunes 14/12/2026.
 
 ## Qué vimos
 
