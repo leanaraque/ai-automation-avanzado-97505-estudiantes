@@ -41,6 +41,8 @@ La prueba gratuita de n8n Cloud dura 14 días: si la abriste en la primera clase
      https://raw.githubusercontent.com/leanaraque/ai-automation-avanzado-97505-estudiantes/main/clase-03/roble-worker-postventa.json
      ```
 
+     *Por qué: es el Worker final de la Clase 3, con su memoria y su ficha: la casilla de hoy lo llama.*
+
    - **Ctrl + A** y **Ctrl + C**.
    - En n8n, **Overview** > **Create workflow**.
    - Clic en el lienzo vacío y **Ctrl + V**.
@@ -51,23 +53,25 @@ La prueba gratuita de n8n Cloud dura 14 días: si la abriste en la primera clase
      Roble - Worker Postventa
      ```
 
+     *Por qué: en el PASO A lo vas a elegir por este nombre en **From list**.*
+
    - **Enter**.
    - **Ctrl + S**.
 4. Groq (dos nodos: `Groq Chat Model` y `Modelo económico`):
    - Creá una clave en [console.groq.com/keys](https://console.groq.com/keys) > **Create API Key**, y copiala.
-   - Doble clic en `Groq Chat Model` > **Credential to connect with** > **Create new credential**.
+   - Doble clic en `Groq Chat Model` > **Credential to connect with** > **Create new credential**. *Por qué: las claves no viajan en el JSON: cada persona conecta las suyas.*
    - En **API Key**, pegá la clave > **Save**.
    - Cerrá la ventana de la credencial y el nodo.
-   - Doble clic en `Modelo económico` > **Credential to connect with**: la misma credencial. Cerrá el nodo.
+   - Doble clic en `Modelo económico` > **Credential to connect with**: la misma credencial. Cerrá el nodo. *Por qué: una sola clave de Groq sirve para los dos modelos.*
 5. Google Sheets (tres nodos):
-   - Doble clic en `consultar_pedido` > **Credential to connect with** > **Create new credential** > **Sign in with Google**, con la cuenta de las planillas.
+   - Doble clic en `consultar_pedido` > **Credential to connect with** > **Create new credential** > **Sign in with Google**, con la cuenta de las planillas. *Por qué: es la herramienta con la que el Worker consulta los pedidos en tu planilla.*
    - **Document**: **From list** > `Pedidos Roble`. **Sheet**: **From list** > la única hoja. Cerrá el nodo.
-   - Doble clic en `Leer ficha`: la misma credencial; **Document**: `Memoria Roble`; **Sheet**: la única hoja. Cerrá el nodo.
-   - Doble clic en `Guardar ficha`: lo mismo (`Memoria Roble`). Cerrá el nodo.
+   - Doble clic en `Leer ficha`: la misma credencial; **Document**: `Memoria Roble`; **Sheet**: la única hoja. Cerrá el nodo. *Por qué: lee la ficha del cliente que armamos en la Clase 3.*
+   - Doble clic en `Guardar ficha`: lo mismo (`Memoria Roble`). Cerrá el nodo. *Por qué: guarda la ficha actualizada en la misma planilla.*
    - Si no tenés las planillas: `Pedidos Roble` sale de [pedidos-roble.csv](https://github.com/leanaraque/ai-automation-avanzado-97505-estudiantes/blob/main/clase-01/pedidos-roble.csv) y `Memoria Roble` de [memoria-roble.csv](https://github.com/leanaraque/ai-automation-avanzado-97505-estudiantes/blob/main/clase-03/memoria-roble.csv): [sheets.new](https://sheets.new) > **Archivo** > **Importar** > **Subir**.
 6. Gmail (un nodo):
-   - Doble clic en `Avisar tarea completada` > **Credential to connect with** > **Create new credential** > **Sign in with Google**.
-   - En **To**, borrá el correo que trae y escribí el tuyo.
+   - Doble clic en `Avisar tarea completada` > **Credential to connect with** > **Create new credential** > **Sign in with Google**. *Por qué: es el aviso por correo que manda el Worker al terminar (Clase 1).*
+   - En **To**, borrá el correo que trae y escribí el tuyo. *Por qué: el aviso te tiene que llegar a vos, no a la dirección del ejemplo.*
    - Cerrá el nodo.
    - **Ctrl + S**.
 7. HubSpot (lo usás en el PASO B):
@@ -84,25 +88,29 @@ Listo cuando `Roble - Worker Postventa` no tiene ningún triángulo rojo.
 Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Outlook o la del trabajo) a la Gmail que conectás en n8n.
 
 1. Creá el workflow:
-   - **Overview** > **Create workflow**.
+   - **Overview** > **Create workflow**. *Por qué: la casilla es un workflow aparte; el Worker de Postventa no se toca.*
    - Clic en el nombre (arriba a la izquierda) y escribí:
 
      ```text
      Roble - Casilla de soporte
      ```
 
+     *Por qué: es el mismo nombre de los JSON de cada paso.*
+
    - **Enter**.
 2. Agregá el disparador de Gmail:
    - Clic en **Add first step**.
-   - Buscá **Gmail** y, en **Triggers**, elegí **On message received**.
-   - **Credential to connect with** > **Create new credential** > **Sign in with Google**, con tu cuenta. Cerrá la ventana de la credencial.
+   - Buscá **Gmail** y, en **Triggers**, elegí **On message received**. *Por qué: un disparador arranca el workflow solo: este revisa tu Gmail cada minuto y arranca cuando llega un correo nuevo.*
+   - **Credential to connect with** > **Create new credential** > **Sign in with Google**, con tu cuenta. Cerrá la ventana de la credencial. *Por qué: es OAuth2 (lo que pide la rúbrica): n8n entra a tu Gmail con tu permiso, sin guardar tu contraseña.*
 3. Configurá qué correos lee:
-   - **Simplify**: apagalo.
+   - **Simplify**: apagalo. *Por qué: encendido, n8n trae solo un resumen del texto y el remitente en una sola línea; apagado, llega el texto completo y el correo y el nombre por separado.*
    - **Filters** > **Add Filter** > **Search**, y escribí:
 
      ```text
      Roble -from:me
      ```
+
+     *Por qué: **Search** usa el buscador de Gmail: n8n lee solo los correos que cumplen la búsqueda (el detalle, en el desplegable).*
 
    <details>
    <summary>Por qué ese filtro</summary>
@@ -120,6 +128,8 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
      Consulta Muebles Roble: mi pedido 4512
      ```
 
+     *Por qué: dice Roble, así pasa el filtro de **Search**.*
+
    - **Texto**:
 
      ```text
@@ -128,24 +138,30 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
      Carla
      ```
 
+     *Por qué: pregunta por el pedido 4512, que el Worker busca en la planilla `Pedidos Roble`.*
+
 5. Traelo a n8n:
-   - Esperá a verlo en tu Gmail.
-   - En el nodo, clic en **Fetch Test Event**. A la derecha aparece el correo, con decenas de campos.
+   - Esperá a verlo en tu Gmail. *Por qué: si todavía no llegó, n8n no tiene nada que traer.*
+   - En el nodo, clic en **Fetch Test Event**. A la derecha aparece el correo, con decenas de campos. *Por qué: trae ya el último correo que cumple el filtro, sin esperar la revisión de cada minuto, y muestra sus campos para usarlos después.*
    - Cambiá el nombre del nodo por:
 
      ```text
      Correo nuevo en la casilla
      ```
 
+     *Por qué: el lienzo se lee como un recorrido: quien abra tu JSON (y la rúbrica) entiende qué hace cada nodo.*
+
    - Cerrá el nodo.
 6. Agregá la limpieza:
    - A la derecha de `Correo nuevo en la casilla`, clic en **+**.
-   - Buscá y elegí **Edit Fields (Set)**.
+   - Buscá y elegí **Edit Fields (Set)**. *Por qué: arma un dato nuevo solo con los campos que le indiques: el resto del correo queda afuera.*
    - Cambiá el nombre del nodo por:
 
      ```text
      Limpiar el correo
      ```
+
+     *Por qué: los nodos siguientes leen el correo por este nombre: tiene que quedar exacto.*
 
 7. Agregá los cuatro campos, uno por uno (al pegar algo que empieza con `{{`, el campo pasa solo a **Expression**):
 
@@ -163,6 +179,8 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
         {{ $json.from.value[0].address }}
         ```
 
+        *Por qué: es la llave de la memoria del Worker y el dato con el que se busca al cliente en HubSpot.*
+
    2. Campo `Nombre`:
       - Hacé clic en **Add Field**.
       - En **name**, escribí:
@@ -176,6 +194,8 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
         ```text
         {{ $json.from.value[0].name }}
         ```
+
+        *Por qué: para cargar al cliente en HubSpot y nombrarlo en el aviso de Slack.*
 
    3. Campo `Subject`:
       - Hacé clic en **Add Field**.
@@ -191,6 +211,8 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
         {{ $json.subject }}
         ```
 
+        *Por qué: el borrador responde con el mismo asunto (`Re: ...`), así el cliente reconoce su consulta.*
+
    4. Campo `BodyText`:
       - Hacé clic en **Add Field**.
       - En **name**, escribí:
@@ -205,6 +227,8 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
         {{ $json.text }}
         ```
 
+        *Por qué: es lo que escribió el cliente: la pregunta que responde el Worker.*
+
    Cuando estén los cuatro, cerrá el nodo.
 
    <details>
@@ -216,13 +240,15 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
 
 8. Agregá la llamada al Worker:
    - A la derecha de `Limpiar el correo`, clic en **+**.
-   - Buscá y elegí **Execute Sub-workflow**. Si aparece una lista de acciones, elegí **Execute a Sub-Workflow**.
-   - **Workflow**: **From list** > `Roble - Worker Postventa`.
+   - Buscá y elegí **Execute Sub-workflow**. Si aparece una lista de acciones, elegí **Execute a Sub-Workflow**. *Por qué: es el mismo nodo con el que el Manager llama a sus Workers (Clase 2).*
+   - **Workflow**: **From list** > `Roble - Worker Postventa`. *Por qué: el Worker de la Clase 3, con su memoria y su ficha: no se arma otro agente. En **Workflow Inputs** aparecen los dos campos que espera recibir.*
    - En **Workflow Inputs**, en `chatInput`, pegá:
 
      ```text
      {{ $('Limpiar el correo').item.json.BodyText }}
      ```
+
+     *Por qué: el texto del correo es la pregunta del cliente.*
 
    - En `sessionId`, pegá:
 
@@ -230,12 +256,16 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
      {{ $('Limpiar el correo').item.json.From }}
      ```
 
-   - **Options** > **Add option** > **Wait For Sub-Workflow Completion**, activado.
+     *Por qué: el correo del cliente es la llave de su memoria: cada vez que escriba, el Worker lo recuerda.*
+
+   - **Options** > **Add option** > **Wait For Sub-Workflow Completion**, activado. *Por qué: la casilla espera la respuesta del Worker; sin esperarla, el borrador no tendría texto.*
    - Cambiá el nombre del nodo por:
 
      ```text
      Llamar a Postventa
      ```
+
+     *Por qué: el mismo nombre que tiene este nodo en el Manager de la Clase 2.*
 
    - Cerrá el nodo.
 
@@ -250,20 +280,24 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
 
 9. Agregá el borrador:
    - A la derecha de `Llamar a Postventa`, clic en **+**.
-   - Buscá **Gmail** y elegí **Create a draft**.
-   - **Credential to connect with**: la de Gmail del paso 2.
+   - Buscá **Gmail** y elegí **Create a draft**. *Por qué: un borrador, no un envío: la respuesta la aprueba una persona (Human-in-the-loop).*
+   - **Credential to connect with**: la de Gmail del paso 2. *Por qué: el borrador queda en la misma casilla que recibió el correo.*
    - **Subject**: pegá:
 
      ```text
      Re: {{ $('Limpiar el correo').item.json.Subject }}
      ```
 
-   - **Email Type**: **Text**.
+     *Por qué: `Re:` y el asunto original: se ve como la respuesta a ese correo.*
+
+   - **Email Type**: **Text**. *Por qué: el Worker devuelve texto simple, sin formato HTML.*
    - **Message**: pegá:
 
      ```text
      {{ $json.output }}
      ```
+
+     *Por qué: `output` es la respuesta que devolvió el Worker (el nodo anterior).*
 
    - **Options** > **Add option** > **To Email**, y pegá:
 
@@ -271,16 +305,20 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
      {{ $('Limpiar el correo').item.json.From }}
      ```
 
+     *Por qué: el borrador ya sale dirigido al cliente: la persona solo revisa y envía.*
+
    - Cambiá el nombre del nodo por:
 
      ```text
      Guardar borrador en Gmail
      ```
 
+     *Por qué: el nombre deja claro que guarda, no que envía.*
+
    - Cerrá el nodo.
    - **Ctrl + S**.
 10. Probá:
-    - Abajo del lienzo, clic en **Execute workflow**.
+    - Abajo del lienzo, clic en **Execute workflow**. *Por qué: corre el workflow completo con el último correo que cumple el filtro.*
     - En Gmail, **Borradores**: una respuesta para tu otra dirección, con el asunto `Re: Consulta Muebles Roble: mi pedido 4512`, que dice que el pedido 4512 está en camino.
 11. Ahora una respuesta automática. Mandá, desde tu otra dirección:
     - **Asunto**:
@@ -288,6 +326,8 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
       ```text
       Respuesta automática: Fuera de la oficina (Re: Consulta Muebles Roble)
       ```
+
+      *Por qué: tiene Roble (pasa el filtro) y la marca típica de una respuesta automática.*
 
     - **Texto**:
 
@@ -298,18 +338,22 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
     - Cuando llegue, **Execute workflow**.
     - Resultado: otro borrador. El Worker le contesta a un robot. Eso se corrige en el Tu turno 1.
 
+Si no llegaste: importá [`roble-casilla-soporte-paso-a.json`](roble-casilla-soporte-paso-a.json).
+
 ## Tu turno 1
 
 **Un IF que deja pasar solo los correos escritos por una persona.** Va entre `Correo nuevo en la casilla` y `Limpiar el correo`. Si el asunto no tiene ninguna marca de respuesta automática y el remitente no es un `no-reply`, sigue (**true**). Si no, va a `No responder` (**false**).
 
 1. Agregá el IF:
-   - Pasá el mouse por la flecha entre `Correo nuevo en la casilla` y `Limpiar el correo` y clic en **+**.
-   - Buscá y elegí **If**.
+   - Pasá el mouse por la flecha entre `Correo nuevo en la casilla` y `Limpiar el correo` y clic en **+**. *Por qué: el IF queda antes de la limpieza, y n8n deja `Limpiar el correo` en su salida **true** sin mover flechas.*
+   - Buscá y elegí **If**. *Por qué: la regla es clara (contiene o no contiene): un IF decide siempre igual, sin IA y sin gastar tokens.*
    - Cambiá el nombre del nodo por:
 
      ```text
      ¿Lo escribió una persona?
      ```
+
+     *Por qué: el nombre es la pregunta: **true** quiere decir "sí, lo escribió una persona".*
 
 2. Armá las cinco condiciones (la primera fila ya está):
 
@@ -320,12 +364,16 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
         {{ $json.subject }}
         ```
 
-      - En el operador, elegí **String** > **does not contain**.
+        *Por qué: las marcas de respuesta automática vienen en el asunto del correo.*
+
+      - En el operador, elegí **String** > **does not contain**. *Por qué: la condición se cumple cuando la marca **no** está; si están todas así, lo escribió una persona y sale por **true**.*
       - En el campo de la derecha, escribí:
 
         ```text
         Auto-reply
         ```
+
+        *Por qué: la marca de las respuestas automáticas en inglés.*
 
    2. Condición 2:
       - Hacé clic en **Add condition**.
@@ -342,6 +390,8 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
         Out of office
         ```
 
+        *Por qué: el aviso de ausencia (vacaciones, licencia) en inglés.*
+
    3. Condición 3:
       - Hacé clic en **Add condition**.
       - En el campo de la izquierda, pegá:
@@ -356,6 +406,8 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
         ```text
         Undeliverable
         ```
+
+        *Por qué: el rebote del servidor cuando un correo no se pudo entregar.*
 
    4. Condición 4:
       - Hacé clic en **Add condition**.
@@ -372,6 +424,8 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
         Respuesta automática
         ```
 
+        *Por qué: la marca de las respuestas automáticas en español (la del correo de prueba).*
+
    5. Condición 5:
       - Hacé clic en **Add condition**.
       - En el campo de la izquierda, pegá:
@@ -380,6 +434,8 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
         {{ $json.from.value[0].address }}
         ```
 
+        *Por qué: esta vez se mira el remitente, no el asunto.*
+
       - En el operador, elegí **String** > **does not contain**.
       - En el campo de la derecha, escribí:
 
@@ -387,18 +443,22 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
         no-reply
         ```
 
+        *Por qué: las direcciones de sistemas que nadie lee (avisos, facturas): no tiene sentido responderles.*
+
 3. Que no distinga mayúsculas:
-   - Abajo, **Options** > **Add option** > **Ignore Case**, activado.
-   - Dejá **AND** arriba de las condiciones (ya viene así): tienen que cumplirse todas.
+   - Abajo, **Options** > **Add option** > **Ignore Case**, activado. *Por qué: así "Out of Office" y "out of office" se frenan igual.*
+   - Dejá **AND** arriba de las condiciones (ya viene así): tienen que cumplirse todas. *Por qué: con que falle una (el correo tiene alguna marca), sale por **false**.*
    - Cerrá el nodo.
 4. Lo que no sigue:
-   - A la derecha de la salida **false**, clic en **+**.
-   - Buscá y elegí **No Operation, do nothing**.
+   - A la derecha de la salida **false**, clic en **+**. *Por qué: por **false** salen las respuestas automáticas.*
+   - Buscá y elegí **No Operation, do nothing**. *Por qué: no hace nada, pero en la ejecución se ve que el correo se frenó a propósito.*
    - Cambiá el nombre del nodo por:
 
      ```text
      No responder
      ```
+
+     *Por qué: quien mire el lienzo entiende qué pasa con esos correos.*
 
    - Cerrá el nodo.
    - **Ctrl + S**.
@@ -415,35 +475,39 @@ Si no llegaste: importá [`roble-casilla-soporte-tu-turno-1.json`](roble-casilla
 **HubSpot: buscar antes de crear.** Entre `Limpiar el correo` y `Llamar a Postventa`: se busca al cliente por su correo y se crea solo si no está.
 
 1. Agregá la búsqueda:
-   - Pasá el mouse por la flecha entre `Limpiar el correo` y `Llamar a Postventa` y clic en **+**.
-   - Buscá **HubSpot** y elegí **Search contacts**.
+   - Pasá el mouse por la flecha entre `Limpiar el correo` y `Llamar a Postventa` y clic en **+**. *Por qué: el cliente queda cargado en HubSpot antes de que el Worker responda.*
+   - Buscá **HubSpot** y elegí **Search contacts**. *Por qué: primero se busca (Look up); crear viene después, y solo si hace falta.*
 2. Conectá HubSpot:
-   - **Authentication**: **OAuth2**.
+   - **Authentication**: **OAuth2**. *Por qué: es la opción de **Connect my account**: un clic, sin copiar claves (lo que pide la rúbrica).*
    - **Credential to connect with** > **Create new credential** > **Connect my account**.
-   - En la ventana de HubSpot, elegí tu cuenta y clic en **Connect app**.
+   - En la ventana de HubSpot, elegí tu cuenta y clic en **Connect app**. *Por qué: le das permiso a n8n para leer y crear contactos en tu cuenta.*
    - Cerrá la ventana de la credencial.
 3. Filtrá por el correo:
-   - **Filter Groups** > **Add Filter Group**.
+   - **Filter Groups** > **Add Filter Group**. *Por qué: la búsqueda necesita un filtro: qué dato tiene que coincidir.*
    - Dentro, **Filters** > **Add Filter**.
-   - **Property Name or ID**: **Email**. Si dice **Error fetching options**, cerrá y volvé a abrir el nodo.
-   - **Operator**: **Equal** (ya viene así).
+   - **Property Name or ID**: **Email**. Si dice **Error fetching options**, cerrá y volvé a abrir el nodo. *Por qué: el correo no se repite entre clientes; el nombre, sí.*
+   - **Operator**: **Equal** (ya viene así). *Por qué: busca el correo exacto, no uno parecido.*
    - **Value**: pegá:
 
      ```text
      {{ $('Limpiar el correo').item.json.From }}
      ```
 
+     *Por qué: el correo del cliente, leído de `Limpiar el correo` por su nombre.*
+
 4. Que un cliente nuevo no corte el flujo:
-   - Pestaña **Settings** > **Always Output Data**, activado.
+   - Pestaña **Settings** > **Always Output Data**, activado. *Por qué: si no encuentra a nadie, HubSpot no devuelve nada y el flujo se cortaría; así sigue con un dato vacío.*
    - Cambiá el nombre del nodo por:
 
      ```text
      Buscar contacto en HubSpot
      ```
 
+     *Por qué: en el lienzo se lee el control "buscar antes de crear" que pide la rúbrica.*
+
    - Cerrá el nodo.
 5. La pregunta:
-   - Pasá el mouse por la flecha entre `Buscar contacto en HubSpot` y `Llamar a Postventa` y clic en **+**.
+   - Pasá el mouse por la flecha entre `Buscar contacto en HubSpot` y `Llamar a Postventa` y clic en **+**. *Por qué: la pregunta va entre la búsqueda y el Worker: decide si hay que crear al cliente.*
    - Buscá y elegí **If**.
    - En el campo de la izquierda, pegá:
 
@@ -451,12 +515,16 @@ Si no llegaste: importá [`roble-casilla-soporte-tu-turno-1.json`](roble-casilla
      {{ $json.id }}
      ```
 
-   - En el operador, elegí **String** > **exists**.
+     *Por qué: si la búsqueda encontró al cliente, trae su `id`; si no, viene vacío.*
+
+   - En el operador, elegí **String** > **exists**. *Por qué: pregunta si el `id` está: **true**, el cliente ya existe; **false**, es nuevo.*
    - Cambiá el nombre del nodo por:
 
      ```text
      ¿Ya está en HubSpot?
      ```
+
+     *Por qué: el nombre es la pregunta: **true** quiere decir "sí, ya está".*
 
    - Cerrá el nodo.
 
@@ -468,15 +536,17 @@ Si no llegaste: importá [`roble-casilla-soporte-tu-turno-1.json`](roble-casilla
    </details>
 
 6. Crear solo si no está:
-   - A la derecha de la salida **false** de `¿Ya está en HubSpot?`, clic en **+**.
-   - Buscá **HubSpot** y elegí **Create or update a contact**.
+   - A la derecha de la salida **false** de `¿Ya está en HubSpot?`, clic en **+**. *Por qué: se crea solo cuando la búsqueda no lo encontró: así no hay duplicados (el error 409).*
+   - Buscá **HubSpot** y elegí **Create or update a contact**. *Por qué: carga al cliente nuevo con los datos del correo.*
    - **Authentication**: **OAuth2**.
-   - **Credential to connect with**: la de HubSpot del paso 2.
+   - **Credential to connect with**: la de HubSpot del paso 2. *Por qué: la misma conexión de la búsqueda.*
    - **Email**: pegá:
 
      ```text
      {{ $('Limpiar el correo').item.json.From }}
      ```
+
+     *Por qué: es el dato con el que HubSpot identifica al contacto.*
 
    - **Additional Fields** > **Add Field** > **First Name**, y pegá:
 
@@ -484,15 +554,19 @@ Si no llegaste: importá [`roble-casilla-soporte-tu-turno-1.json`](roble-casilla
      {{ $('Limpiar el correo').item.json.Nombre }}
      ```
 
+     *Por qué: así el contacto aparece en HubSpot con el nombre del cliente.*
+
    - Cambiá el nombre del nodo por:
 
      ```text
      Crear contacto en HubSpot
      ```
 
+     *Por qué: en el lienzo se lee qué pasa por la rama **false**.*
+
    - Cerrá el nodo.
 7. Que después de crear siga al Worker:
-   - Arrastrá desde el círculo de salida de `Crear contacto en HubSpot` hasta la entrada de `Llamar a Postventa`.
+   - Arrastrá desde el círculo de salida de `Crear contacto en HubSpot` hasta la entrada de `Llamar a Postventa`. *Por qué: sin esta flecha, un cliente nuevo quedaría en HubSpot pero nunca recibiría respuesta.*
    - **Ctrl + S**.
 8. Mandá el tercer correo, desde tu otra dirección:
    - **Asunto**:
@@ -507,6 +581,8 @@ Si no llegaste: importá [`roble-casilla-soporte-tu-turno-1.json`](roble-casilla
      Hola de nuevo. ¿Cuánto dura la garantía del rack que compré?
      Carla
      ```
+
+     *Por qué: dice "el rack que compré" sin decir cuál: el Worker lo sabe por la memoria de esta clienta.*
 
 9. Probá dos veces:
    - Cuando llegue, **Execute workflow**. `¿Ya está en HubSpot?` sale por **false** y se crea el contacto: en HubSpot, **Contacts** (recargá la página), aparece Carla Gómez con tu otra dirección.
@@ -533,14 +609,14 @@ Si no llegaste: importá [`roble-casilla-soporte-paso-b.json`](roble-casilla-sop
    - Salteá las invitaciones y seguí con el plan gratuito.
    - Las pantallas del alta cambian seguido: si alguna no coincide, respondé lo más simple. Lo único que importa es tener un canal llamado `operaciones`. Si no se creó, en Slack: **Add channels** > **Create a new channel** > `operaciones`.
 2. Agregá Slack en n8n:
-   - A la derecha de `Guardar borrador en Gmail`, clic en **+**.
+   - A la derecha de `Guardar borrador en Gmail`, clic en **+**. *Por qué: el aviso sale cuando el borrador ya existe.*
    - Buscá **Slack** y elegí **Send a message**.
-   - **Authentication**: **OAuth2**.
-   - **Credential to connect with** > **Create new credential** > **Connect my account** > **Allow**.
+   - **Authentication**: **OAuth2**. *Por qué: el tercer servicio con OAuth2 que pide la rúbrica.*
+   - **Credential to connect with** > **Create new credential** > **Connect my account** > **Allow**. *Por qué: le das permiso a n8n para escribir en tu espacio de Slack.*
    - Cerrá la ventana de la credencial.
 3. Configurá el mensaje:
-   - **Send Message To**: **Channel**.
-   - **Channel**: **From list** > `operaciones`.
+   - **Send Message To**: **Channel**. *Por qué: el canal lo lee todo el equipo; un mensaje directo, una sola persona.*
+   - **Channel**: **From list** > `operaciones`. *Por qué: elegido de la lista, el nombre no puede quedar mal escrito.*
    - **Message Text**: pegá:
 
      ```text
@@ -550,11 +626,15 @@ Si no llegaste: importá [`roble-casilla-soporte-paso-b.json`](roble-casilla-sop
      Borrador listo para revisar en Gmail.
      ```
 
+     *Por qué: nombre, correo y asunto, leídos del correo limpio; el texto del correo no va, porque puede tener datos personales.*
+
    - Cambiá el nombre del nodo por:
 
      ```text
      Avisar en Slack
      ```
+
+     *Por qué: en el lienzo se lee el último paso del recorrido.*
 
    - Cerrá el nodo.
    - **Ctrl + S**.
