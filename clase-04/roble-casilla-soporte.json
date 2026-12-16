@@ -1,0 +1,487 @@
+{
+  "name": "Roble - Casilla de soporte",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Casilla de soporte · checkpoint del Módulo 4\n1. **¿Lo escribió una persona?**: corta el bucle de respuestas automáticas.\n2. **Limpiar el correo**: solo From, Nombre, Subject y BodyText (evita el error 400).\n3. **HubSpot**: buscar antes de crear (evita el error 409).\n4. **Llamar a Postventa**: el Worker con memoria responde.\n5. **Guardar borrador en Gmail**: una persona aprueba antes de enviar (Human-in-the-loop).\n6. **Avisar en Slack**: el equipo se entera.\n\nDespués de importar: tus credenciales de Gmail, HubSpot y Slack y tu Worker en **Llamar a Postventa**.",
+        "height": 300,
+        "width": 620,
+        "color": 5
+      },
+      "id": "add5deec-8210-5d48-b65b-3ebbee832efc",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "Roble -from:me"
+        },
+        "options": {}
+      },
+      "id": "905df293-45d6-5372-8aff-6ab8299e2788",
+      "name": "Correo nuevo en la casilla",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ff05f6ce-e921-5e5a-8fa9-48e76739669b",
+              "leftValue": "={{ $json.subject }}",
+              "rightValue": "Auto-reply",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "2e96ad25-0b99-5c35-a8ed-10c4597c380a",
+              "leftValue": "={{ $json.subject }}",
+              "rightValue": "Out of office",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "364da837-eacd-5475-baba-0e4eb9562bd6",
+              "leftValue": "={{ $json.subject }}",
+              "rightValue": "Undeliverable",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "a9ae18b0-3f6e-55d2-86b8-6be3b404804f",
+              "leftValue": "={{ $json.subject }}",
+              "rightValue": "Respuesta automática",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "74fdc6d6-2c56-57c9-82fe-ec20f7b3c427",
+              "leftValue": "={{ $json.from.value[0].address }}",
+              "rightValue": "no-reply",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "id": "9055007d-ad2a-5190-9ca3-1d917c34dbc4",
+      "name": "¿Lo escribió una persona?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c1f7e7ba-207c-5f88-ad05-59884f71413a",
+      "name": "No responder",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        480,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "edfde026-01cb-5af4-9f1e-3a5a6c475dac",
+              "name": "From",
+              "value": "={{ $json.from.value[0].address }}",
+              "type": "string"
+            },
+            {
+              "id": "745f410d-0f85-53cc-b82e-5f56d27c17ed",
+              "name": "Nombre",
+              "value": "={{ $json.from.value[0].name }}",
+              "type": "string"
+            },
+            {
+              "id": "7f14ab0d-059c-5063-ab16-7c2c3382536f",
+              "name": "Subject",
+              "value": "={{ $json.subject }}",
+              "type": "string"
+            },
+            {
+              "id": "a1e03a2e-37d7-5521-a2a9-cde4056eeba6",
+              "name": "BodyText",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1c8d868-94fd-5dbf-89f4-b3ad539260db",
+      "name": "Limpiar el correo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "contact",
+        "operation": "search",
+        "limit": 1,
+        "filterGroupsUi": {
+          "filterGroupsValues": [
+            {
+              "filtersUi": {
+                "filterValues": [
+                  {
+                    "propertyName": "email|string",
+                    "operator": "EQ",
+                    "value": "={{ $('Limpiar el correo').item.json.From }}"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "id": "14183406-0f78-5508-914e-cc9a00bef812",
+      "name": "Buscar contacto en HubSpot",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ],
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "",
+          "name": "HubSpot account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f4c37adc-f48e-51ba-a7fe-69a4430d4545",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "13907c5c-1a81-5d40-ae89-71ac62a986bc",
+      "name": "¿Ya está en HubSpot?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "contact",
+        "operation": "upsert",
+        "email": "={{ $('Limpiar el correo').item.json.From }}",
+        "additionalFields": {
+          "firstName": "={{ $('Limpiar el correo').item.json.Nombre }}"
+        },
+        "options": {}
+      },
+      "id": "992cbf31-3477-5548-89b3-8a80dbcce256",
+      "name": "Crear contacto en HubSpot",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        180
+      ],
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Roble - Worker Postventa"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chatInput": "={{ $('Limpiar el correo').item.json.BodyText }}",
+            "sessionId": "={{ $('Limpiar el correo').item.json.From }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "chatInput",
+              "displayName": "chatInput",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "sessionId",
+              "displayName": "sessionId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "8cb529c6-12e8-5cad-9a3f-3e887fb53300",
+      "name": "Llamar a Postventa",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Re: {{ $('Limpiar el correo').item.json.Subject }}",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {
+          "sendTo": "={{ $('Limpiar el correo').item.json.From }}"
+        }
+      },
+      "id": "63ff6d0b-241a-5e36-be50-42ba56ff4931",
+      "name": "Guardar borrador en Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        0
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      },
+      "webhookId": "6340446b-d5a7-5db3-923f-35d751c5b8b0"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "operaciones",
+          "mode": "list",
+          "cachedResultName": "operaciones"
+        },
+        "text": "=Correo nuevo en la casilla de soporte\nCliente: {{ $('Limpiar el correo').item.json.Nombre }} ({{ $('Limpiar el correo').item.json.From }})\nAsunto: {{ $('Limpiar el correo').item.json.Subject }}\nBorrador listo para revisar en Gmail.",
+        "otherOptions": {}
+      },
+      "id": "d8b592a3-4e22-52a0-930b-20485a11a42b",
+      "name": "Avisar en Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1920,
+        0
+      ],
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "",
+          "name": "Slack account"
+        }
+      },
+      "webhookId": "55b2ea8e-05a3-5ea4-a0cc-db3df6a9c9a2"
+    }
+  ],
+  "connections": {
+    "Correo nuevo en la casilla": {
+      "main": [
+        [
+          {
+            "node": "¿Lo escribió una persona?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Lo escribió una persona?": {
+      "main": [
+        [
+          {
+            "node": "Limpiar el correo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limpiar el correo": {
+      "main": [
+        [
+          {
+            "node": "Buscar contacto en HubSpot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar contacto en HubSpot": {
+      "main": [
+        [
+          {
+            "node": "¿Ya está en HubSpot?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Ya está en HubSpot?": {
+      "main": [
+        [
+          {
+            "node": "Llamar a Postventa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Crear contacto en HubSpot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear contacto en HubSpot": {
+      "main": [
+        [
+          {
+            "node": "Llamar a Postventa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Llamar a Postventa": {
+      "main": [
+        [
+          {
+            "node": "Guardar borrador en Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar borrador en Gmail": {
+      "main": [
+        [
+          {
+            "node": "Avisar en Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,208 @@
+{
+  "name": "Roble - Casilla de soporte",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Casilla de soporte · Clase 4, PASO A\nCada correo nuevo que dice \"Roble\" (y que no mandaste vos) se limpia, lo responde el **Worker de Postventa** y la respuesta queda como **borrador** en Gmail: una persona la revisa y la envía.\n\nDespués de importar: tu credencial de Gmail y tu Worker en **Llamar a Postventa** > **From list**.",
+        "height": 300,
+        "width": 620,
+        "color": 5
+      },
+      "id": "add5deec-8210-5d48-b65b-3ebbee832efc",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "Roble -from:me"
+        },
+        "options": {}
+      },
+      "id": "905df293-45d6-5372-8aff-6ab8299e2788",
+      "name": "Correo nuevo en la casilla",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "edfde026-01cb-5af4-9f1e-3a5a6c475dac",
+              "name": "From",
+              "value": "={{ $json.from.value[0].address }}",
+              "type": "string"
+            },
+            {
+              "id": "745f410d-0f85-53cc-b82e-5f56d27c17ed",
+              "name": "Nombre",
+              "value": "={{ $json.from.value[0].name }}",
+              "type": "string"
+            },
+            {
+              "id": "7f14ab0d-059c-5063-ab16-7c2c3382536f",
+              "name": "Subject",
+              "value": "={{ $json.subject }}",
+              "type": "string"
+            },
+            {
+              "id": "a1e03a2e-37d7-5521-a2a9-cde4056eeba6",
+              "name": "BodyText",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1c8d868-94fd-5dbf-89f4-b3ad539260db",
+      "name": "Limpiar el correo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Roble - Worker Postventa"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chatInput": "={{ $('Limpiar el correo').item.json.BodyText }}",
+            "sessionId": "={{ $('Limpiar el correo').item.json.From }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "chatInput",
+              "displayName": "chatInput",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "sessionId",
+              "displayName": "sessionId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "8cb529c6-12e8-5cad-9a3f-3e887fb53300",
+      "name": "Llamar a Postventa",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Re: {{ $('Limpiar el correo').item.json.Subject }}",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {
+          "sendTo": "={{ $('Limpiar el correo').item.json.From }}"
+        }
+      },
+      "id": "63ff6d0b-241a-5e36-be50-42ba56ff4931",
+      "name": "Guardar borrador en Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      },
+      "webhookId": "6340446b-d5a7-5db3-923f-35d751c5b8b0"
+    }
+  ],
+  "connections": {
+    "Correo nuevo en la casilla": {
+      "main": [
+        [
+          {
+            "node": "Limpiar el correo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limpiar el correo": {
+      "main": [
+        [
+          {
+            "node": "Llamar a Postventa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Llamar a Postventa": {
+      "main": [
+        [
+          {
+            "node": "Guardar borrador en Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
