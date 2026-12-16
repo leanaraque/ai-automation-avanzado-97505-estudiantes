@@ -52,20 +52,20 @@
         "assignments": {
           "assignments": [
             {
-              "id": "edfde026-01cb-5af4-9f1e-3a5a6c475dac",
-              "name": "From",
+              "id": "e97d4a3a-a66e-5d11-b3e6-2515d25bab92",
+              "name": "from",
               "value": "={{ $json.from.value[0].address }}",
               "type": "string"
             },
             {
-              "id": "745f410d-0f85-53cc-b82e-5f56d27c17ed",
-              "name": "Nombre",
+              "id": "400d9b1e-5743-5505-81d3-b690c84fe734",
+              "name": "name",
               "value": "={{ $json.from.value[0].name }}",
               "type": "string"
             },
             {
-              "id": "7f14ab0d-059c-5063-ab16-7c2c3382536f",
-              "name": "Subject",
+              "id": "a21e7590-3edd-587a-a2d8-6480c5ed007a",
+              "name": "subject",
               "value": "={{ $json.subject }}",
               "type": "string"
             },
@@ -100,7 +100,7 @@
           "mappingMode": "defineBelow",
           "value": {
             "chatInput": "={{ $('Limpiar el correo').item.json.BodyText }}",
-            "sessionId": "={{ $('Limpiar el correo').item.json.From }}"
+            "sessionId": "={{ $('Limpiar el correo').item.json.from }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -142,11 +142,11 @@
     {
       "parameters": {
         "resource": "draft",
-        "subject": "=Re: {{ $('Limpiar el correo').item.json.Subject }}",
+        "subject": "=Re: {{ $('Limpiar el correo').item.json.subject }}",
         "emailType": "text",
         "message": "={{ $json.output }}",
         "options": {
-          "sendTo": "={{ $('Limpiar el correo').item.json.From }}"
+          "sendTo": "={{ $('Limpiar el correo').item.json.from }}"
         }
       },
       "id": "63ff6d0b-241a-5e36-be50-42ba56ff4931",

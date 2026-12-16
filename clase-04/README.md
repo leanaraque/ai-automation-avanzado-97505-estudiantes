@@ -165,12 +165,12 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
 
 7. Agregá los cuatro campos, uno por uno (al pegar algo que empieza con `{{`, el campo pasa solo a **Expression**):
 
-   1. Campo `From`:
+   1. Campo `from`:
       - Hacé clic en **Add Field**.
       - En **name**, escribí:
 
         ```text
-        From
+        from
         ```
 
       - En **value**, pegá:
@@ -181,12 +181,12 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
 
         *Por qué: es la llave de la memoria del Worker y el dato con el que se busca al cliente en HubSpot.*
 
-   2. Campo `Nombre`:
+   2. Campo `name`:
       - Hacé clic en **Add Field**.
       - En **name**, escribí:
 
         ```text
-        Nombre
+        name
         ```
 
       - En **value**, pegá:
@@ -197,12 +197,12 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
 
         *Por qué: para cargar al cliente en HubSpot y nombrarlo en el aviso de Slack.*
 
-   3. Campo `Subject`:
+   3. Campo `subject`:
       - Hacé clic en **Add Field**.
       - En **name**, escribí:
 
         ```text
-        Subject
+        subject
         ```
 
       - En **value**, pegá:
@@ -253,7 +253,7 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
    - En `sessionId`, pegá:
 
      ```text
-     {{ $('Limpiar el correo').item.json.From }}
+     {{ $('Limpiar el correo').item.json.from }}
      ```
 
      *Por qué: el correo del cliente es la llave de su memoria: cada vez que escriba, el Worker lo recuerda.*
@@ -285,7 +285,7 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
    - **Subject**: pegá:
 
      ```text
-     Re: {{ $('Limpiar el correo').item.json.Subject }}
+     Re: {{ $('Limpiar el correo').item.json.subject }}
      ```
 
      *Por qué: `Re:` y el asunto original: se ve como la respuesta a ese correo.*
@@ -302,7 +302,7 @@ Los correos de prueba los mandás **desde otra dirección tuya** (otra Gmail, Ou
    - **Options** > **Add option** > **To Email**, y pegá:
 
      ```text
-     {{ $('Limpiar el correo').item.json.From }}
+     {{ $('Limpiar el correo').item.json.from }}
      ```
 
      *Por qué: el borrador ya sale dirigido al cliente: la persona solo revisa y envía.*
@@ -490,7 +490,7 @@ Si no llegaste: importá [`roble-casilla-soporte-tu-turno-1.json`](roble-casilla
    - **Value**: pegá:
 
      ```text
-     {{ $('Limpiar el correo').item.json.From }}
+     {{ $('Limpiar el correo').item.json.from }}
      ```
 
      *Por qué: el correo del cliente, leído de `Limpiar el correo` por su nombre.*
@@ -543,7 +543,7 @@ Si no llegaste: importá [`roble-casilla-soporte-tu-turno-1.json`](roble-casilla
    - **Email**: pegá:
 
      ```text
-     {{ $('Limpiar el correo').item.json.From }}
+     {{ $('Limpiar el correo').item.json.from }}
      ```
 
      *Por qué: es el dato con el que HubSpot identifica al contacto.*
@@ -551,7 +551,7 @@ Si no llegaste: importá [`roble-casilla-soporte-tu-turno-1.json`](roble-casilla
    - **Additional Fields** > **Add Field** > **First Name**, y pegá:
 
      ```text
-     {{ $('Limpiar el correo').item.json.Nombre }}
+     {{ $('Limpiar el correo').item.json.name }}
      ```
 
      *Por qué: así el contacto aparece en HubSpot con el nombre del cliente.*
@@ -621,8 +621,8 @@ Si no llegaste: importá [`roble-casilla-soporte-paso-b.json`](roble-casilla-sop
 
      ```text
      Correo nuevo en la casilla de soporte
-     Cliente: {{ $('Limpiar el correo').item.json.Nombre }} ({{ $('Limpiar el correo').item.json.From }})
-     Asunto: {{ $('Limpiar el correo').item.json.Subject }}
+     Cliente: {{ $('Limpiar el correo').item.json.name }} ({{ $('Limpiar el correo').item.json.from }})
+     Asunto: {{ $('Limpiar el correo').item.json.subject }}
      Borrador listo para revisar en Gmail.
      ```
 
@@ -675,7 +675,7 @@ Cliente nuevo en HubSpot: {{ $('Crear contacto en HubSpot').isExecuted }}
 | **Lectura (pasado) y escritura (futuro)** | Consultar antes de actuar y registrar después | Buscar en HubSpot (lectura); crear el contacto y el borrador (escritura) |
 | **IF anti auto-reply** y **bucle infinito** | Cortar las respuestas automáticas antes de que entren | `¿Lo escribió una persona?`, inmediatamente después del disparador |
 | **Look up** y **error 409** (duplicado) | Buscar antes de crear | `Buscar contacto en HubSpot` > `¿Ya está en HubSpot?` > `Crear contacto en HubSpot` |
-| **Set de limpieza**, **payload** y **error 400** | El payload son los datos que viajan entre nodos. Limpiarlos evita pedidos mal armados (400) y datos de más | `Limpiar el correo`: From, Nombre, Subject y BodyText |
+| **Set de limpieza**, **payload** y **error 400** | El payload son los datos que viajan entre nodos. Limpiarlos evita pedidos mal armados (400) y datos de más | `Limpiar el correo`: `from`, `name`, `subject` y `BodyText` |
 | **Create Draft** y **Human-in-the-loop** | La IA prepara, una persona aprueba | `Guardar borrador en Gmail` |
 | **Set antes de Slack** | Que al canal llegue solo lo necesario | `Avisar en Slack` usa solo los datos de `Limpiar el correo`, nunca el texto del correo |
 | **Test de regresión manual** | Volver a probar todo después de cada cambio | Los tres correos de prueba, con **Execute workflow**, antes de exportar |
